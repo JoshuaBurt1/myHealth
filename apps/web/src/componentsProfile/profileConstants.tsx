@@ -135,66 +135,77 @@ export const MICRONUTRIENT_KEY_MAP: Record<string, string> = {
 
 // All in kg
 export const STRENGTH_KEY_MAP: Record<string, string> = {
-  // Olympic Lifts
+  // Full Body / Olympic
   'Snatch': 'snatch',
   'Clean and Jerk': 'cleanAndJerk',
   'Power Clean': 'powerClean',
 
-  // Squats & Lower Body Push
-  'Squat': 'squat',
-  'Front Squat': 'frontSquat',
-  'Overhead Squat': 'overheadSquat',
-  'Goblet Squat': 'gobletSquat',
-  'Leg Press': 'legPress',
-  'Leg Extension': 'legExtension',
-
-  // Unilateral Lower Body
-  'Bulgarian Split Squat': 'bulgarianSplitSquat',
-  'Barbell Forward Lunge': 'bbForwardLunge',
-  'Barbell Reverse Lunge': 'bbReverseLunge',
-  'Dumbbell Forward Lunge': 'dbForwardLunge',
-  'Dumbbell Reverse Lunge': 'dbReverseLunge',
-
-  // Posterior Chain & Hinge
-  'Deadlift': 'deadlift',
-  'Sumo Deadlift': 'sumoDeadlift',
-  'Romanian Deadlift': 'romanianDeadlift',
-  'Good Morning': 'goodMorning',
-  'Hip Thrust': 'hipThrust',
-  'Leg Curl': 'legCurl',
-  'Calf Raise': 'calfRaise',
-
-  // Chest & Horizontal Push
+  // Chest & Horizontal Push (Bodyweight/Barbell -> Dumbbell)
+  'Dips': 'dips',
   'Bench Press': 'benchPress',
   'Incline Press': 'inclinePress',
   'Dumbbell Press': 'dbPress',
   'Dumbbell Incline Press': 'dbInclinePress',
+  'Dumbbell Fly': 'dbFly',
+  'Dumbbell Pullover': 'dbPullover',
 
-  // Shoulders & Vertical Push
+  // Shoulders & Vertical Push (Barbell -> Dumbbell)
   'Overhead Press': 'overheadPress',
   'Dumbbell Overhead Press': 'dbOverheadPress',
+  'Dumbbell Anterior Raise': 'dbAnteriorRaise',
   'Dumbbell Lateral Raise': 'dbLateralRaise',
+  'Dumbbell Posterior Raise': 'dbPosteriorRaise',
 
-  // Back & Pulling
+  // Back & Pulling (Bodyweight/Vertical -> Barbell -> Dumbbell -> Cable)
+  'Muscle-ups': 'muscle-ups',
   'Pull-ups': 'pull-ups',
   'Chin-ups': 'chin-ups',
-  'Muscle-ups': 'muscle-ups',
   'Lat Pulldown': 'latPulldown',
+  'Pendlay Row': 'pendlayRow',
   'Barbell Row': 'bbRow',
   'Dumbbell Row': 'dbRow',
-  'Pendlay Row': 'pendlayRow',
   'Face Pull': 'facePull',
 
-  // Arms & Bodyweight Accessories
-  'Dips': 'dips',
+  // Arms — Biceps & Forearms (Barbell -> Dumbbell)
   'Barbell Bicep Curl': 'bbBicepCurl',
+  'Barbell Preacher Curl': 'bbPreacherCurl',
   'Barbell Reverse Curl': 'bbReverseCurl',
   'Dumbbell Bicep Curl': 'dbBicepCurl',
+  'Dumbbell Preacher Curl': 'dbPreacherCurl',
   'Dumbbell Hammer Curl': 'dbHammerCurl',
+
+  // Arms — Triceps (Barbell -> Dumbbell -> Cable)
   'Barbell Tricep Extension': 'bbTriExt',
   'Dumbbell Tricep Extension': 'dbTriExt',
   'Cable Tricep Extension': 'cableTriExt',
   'Overhead Cable Tricep Extension': 'ohCableTriExt',
+
+  // Lower Body — Quad-Dominant & Unilateral (Barbell -> Dumbbell -> Machine)
+  'Squat': 'squat',
+  'Front Squat': 'frontSquat',
+  'Overhead Squat': 'overheadSquat',
+  'Barbell Forward Lunge': 'bbForwardLunge',
+  'Barbell Reverse Lunge': 'bbReverseLunge',
+  'Goblet Squat': 'gobletSquat',
+  'Bulgarian Split Squat': 'bulgarianSplitSquat',
+  'Dumbbell Forward Lunge': 'dbForwardLunge',
+  'Dumbbell Reverse Lunge': 'dbReverseLunge',
+  'Leg Press': 'legPress',
+  'Leg Extension': 'legExtension',
+
+  // Lower Body — Posterior Chain, Hinge & Calves (Barbell -> Machine)
+  'Deadlift': 'deadlift',
+  'Sumo Deadlift': 'sumoDeadlift',
+  'Romanian Deadlift': 'romanianDeadlift',
+  'Stiff Leg Deadlift': 'stiffLegDeadlift',
+  'Good Morning': 'goodMorning',
+  'Hip Thrust': 'hipThrust',
+  'Glute Machine': 'gluteMachine',
+  'Hip Abduction Machine': 'hipAbduction',
+  'Hip Adduction Machine': 'hipAdduction',
+  'Hamstring Curl': 'hamCurl',
+  'Leg Curl': 'legCurl',
+  'Calf Raise': 'calfRaise',
 };
 
 // All in sec
@@ -573,55 +584,77 @@ const RAW_SINGLE_GRAPHS = [
   { key: 'weight', title: 'WEIGHT', unit: 'kg', icon: <Scale className="text-emerald-400" />, color: '#34d399' },
   
   // STRENGTH
+  // Full Body / Olympic
+  { key: 'snatch', title: 'SNATCH', unit: 'kg', icon: <Zap className="text-amber-700" />, color: '#b45309' },
+  { key: 'cleanAndJerk', title: 'CLEAN AND JERK', unit: 'kg', icon: <Zap className="text-amber-600" />, color: '#d97706' },
+  { key: 'powerClean', title: 'POWER CLEAN', unit: 'kg', icon: <Zap className="text-amber-500" />, color: '#f59e0b' },
+
+  // Chest & Horizontal Push (Bodyweight/Barbell -> Dumbbell)
+  { key: 'dips', title: 'DIPS', unit: 'kg', icon: <Activity className="text-emerald-500" />, color: '#10b981' },
   { key: 'benchPress', title: 'BENCH PRESS', unit: 'kg', icon: <Dumbbell className="text-indigo-600" />, color: '#4f46e5' },
   { key: 'inclinePress', title: 'INCLINE PRESS', unit: 'kg', icon: <Dumbbell className="text-indigo-600" />, color: '#4338ca' },
+  { key: 'dbPress', title: 'DUMBBELL PRESS', unit: 'kg', icon: <Dumbbell className="text-blue-500" />, color: '#3b82f6' },
+  { key: 'dbInclinePress', title: 'DUMBBELL INCLINE PRESS', unit: 'kg', icon: <Dumbbell className="text-blue-500" />, color: '#1e40af' },
+  { key: 'dbFly', title: 'DUMBBELL FLY', unit: 'kg', icon: <Dumbbell className="text-blue-600" />, color: '#1e40af' },
+  { key: 'dbPullover', title: 'DUMBBELL PULLOVER', unit: 'kg', icon: <Dumbbell className="text-blue-700" />, color: '#1e40af' },
+
+  // Shoulders & Vertical Push (Barbell -> Dumbbell)
   { key: 'overheadPress', title: 'OVERHEAD PRESS', unit: 'kg', icon: <Dumbbell className="text-indigo-600" />, color: '#3730a3' },
+  { key: 'dbOverheadPress', title: 'DUMBBELL OVERHEAD PRESS', unit: 'kg', icon: <Dumbbell className="text-blue-500" />, color: '#1e3a8a' },
+  { key: 'dbAnteriorRaise', title: 'DUMBBELL ANTERIOR RAISE', unit: 'kg', icon: <Dumbbell className="text-sky-500" />, color: '#0284c7' },
+  { key: 'dbLateralRaise', title: 'DUMBBELL LATERAL RAISE', unit: 'kg', icon: <Dumbbell className="text-sky-600" />, color: '#0284c7' },
+  { key: 'dbPosteriorRaise', title: 'DUMBBELL POSTERIOR RAISE', unit: 'kg', icon: <Dumbbell className="text-sky-700" />, color: '#0284c7' },
+
+  // Back & Pulling (Bodyweight/Vertical -> Barbell -> Dumbbell -> Cable)
+  { key: 'muscle-ups', title: 'MUSCLE-UPS', unit: 'kg', icon: <Activity className="text-emerald-600" />, color: '#059669' },
+  { key: 'pull-ups', title: 'PULL-UPS', unit: 'kg', icon: <Activity className="text-emerald-800" />, color: '#065f46' },
+  { key: 'chin-ups', title: 'CHIN-UPS', unit: 'kg', icon: <Activity className="text-emerald-700" />, color: '#063f46' },
+  { key: 'latPulldown', title: 'LAT PULLDOWN', unit: 'kg', icon: <Activity className="text-slate-700" />, color: '#1e293b' },
+  { key: 'pendlayRow', title: 'PENDLAY ROW', unit: 'kg', icon: <Dumbbell className="text-stone-700" />, color: '#44403c' },
+  { key: 'bbRow', title: 'BARBELL ROW', unit: 'kg', icon: <Dumbbell className="text-slate-800" />, color: '#0f172a' },
+  { key: 'dbRow', title: 'DUMBBELL ROW', unit: 'kg', icon: <Dumbbell className="text-stone-600" />, color: '#57534e' },
+  { key: 'facePull', title: 'FACE PULL', unit: 'kg', icon: <Activity className="text-stone-800" />, color: '#292524' },
+
+  // Arms — Biceps & Forearms (Barbell -> Dumbbell)
+  { key: 'bbBicepCurl', title: 'BARBELL BICEP CURL', unit: 'kg', icon: <Dumbbell className="text-indigo-400" />, color: '#c7d2fe' },
+  { key: 'bbPreacherCurl', title: 'BARBELL PREACHER CURL', unit: 'kg', icon: <Dumbbell className="text-indigo-500" />, color: '#c7d2fe' },
+  { key: 'bbReverseCurl', title: 'BARBELL REVERSE CURL', unit: 'kg', icon: <Dumbbell className="text-indigo-300" />, color: '#e0e7ff' },
+  { key: 'dbBicepCurl', title: 'DUMBBELL BICEP CURL', unit: 'kg', icon: <Dumbbell className="text-blue-400" />, color: '#93c5fd' },
+  { key: 'dbPreacherCurl', title: 'DUMBBELL PREACHER CURL', unit: 'kg', icon: <Dumbbell className="text-blue-500" />, color: '#93c5fd' },
+  { key: 'dbHammerCurl', title: 'DUMBBELL HAMMER CURL', unit: 'kg', icon: <Dumbbell className="text-sky-400" />, color: '#38bdf8' },
+
+  // Arms — Triceps (Barbell -> Dumbbell -> Cable)
+  { key: 'bbTriExt', title: 'BARBELL TRICEP EXTENSION', unit: 'kg', icon: <Dumbbell className="text-indigo-400" />, color: '#a5b4fc' },
+  { key: 'dbTriExt', title: 'DUMBBELL TRICEP EXTENSION', unit: 'kg', icon: <Dumbbell className="text-blue-400" />, color: '#60a5fa' },
+  { key: 'cableTriExt', title: 'CABLE TRICEP EXTENSION', unit: 'kg', icon: <Dumbbell className="text-violet-400" />, color: '#a78bfa' },
+  { key: 'ohCableTriExt', title: 'OVERHEAD CABLE TRICEP EXTENSION', unit: 'kg', icon: <Dumbbell className="text-violet-500" />, color: '#8b5cf6' },
+
+  // Lower Body — Quad-Dominant & Unilateral (Barbell -> Dumbbell -> Machine)
   { key: 'squat', title: 'SQUAT', unit: 'kg', icon: <Dumbbell className="text-indigo-700" />, color: '#312e81' },
   { key: 'frontSquat', title: 'FRONT SQUAT', unit: 'kg', icon: <Dumbbell className="text-indigo-700" />, color: '#1e1b4b' },
   { key: 'overheadSquat', title: 'OVERHEAD SQUAT', unit: 'kg', icon: <Dumbbell className="text-indigo-700" />, color: '#2e1065' },
+  { key: 'bbForwardLunge', title: 'BARBELL FORWARD LUNGE', unit: 'kg', icon: <Dumbbell className="text-indigo-500" />, color: '#6366f1' },
+  { key: 'bbReverseLunge', title: 'BARBELL REVERSE LUNGE', unit: 'kg', icon: <Dumbbell className="text-indigo-500" />, color: '#818cf8' },
   { key: 'gobletSquat', title: 'GOBLET SQUAT', unit: 'kg', icon: <Dumbbell className="text-purple-600" />, color: '#7e22ce' },
+  { key: 'bulgarianSplitSquat', title: 'BULGARIAN SPLIT SQUAT', unit: 'kg', icon: <Dumbbell className="text-fuchsia-600" />, color: '#c026d3' },
+  { key: 'dbForwardLunge', title: 'DUMBBELL FORWARD LUNGE', unit: 'kg', icon: <Dumbbell className="text-blue-600" />, color: '#2563eb' },
+  { key: 'dbReverseLunge', title: 'DUMBBELL REVERSE LUNGE', unit: 'kg', icon: <Dumbbell className="text-blue-600" />, color: '#1d4ed8' },
   { key: 'legPress', title: 'LEG PRESS', unit: 'kg', icon: <Dumbbell className="text-purple-700" />, color: '#6b21a8' },
   { key: 'legExtension', title: 'LEG EXTENSION', unit: 'kg', icon: <Dumbbell className="text-purple-800" />, color: '#581c87' },
-  { key: 'bulgarianSplitSquat', title: 'BULGARIAN SPLIT SQUAT', unit: 'kg', icon: <Dumbbell className="text-fuchsia-600" />, color: '#c026d3' },
+
+  // Lower Body — Posterior Chain, Hinge & Calves (Barbell -> Machine)
   { key: 'deadlift', title: 'DEADLIFT', unit: 'kg', icon: <Dumbbell className="text-indigo-800" />, color: '#a21caf' },
   { key: 'sumoDeadlift', title: 'SUMO DEADLIFT', unit: 'kg', icon: <Dumbbell className="text-fuchsia-800" />, color: '#86198f' },
   { key: 'romanianDeadlift', title: 'ROMANIAN DEADLIFT', unit: 'kg', icon: <Dumbbell className="text-pink-700" />, color: '#be185d' },
+  { key: 'stiffLegDeadlift', title: 'STIFF LEG DEADLIFT', unit: 'kg', icon: <Dumbbell className="text-pink-600" />, color: '#be185d' },
   { key: 'goodMorning', title: 'GOOD MORNING', unit: 'kg', icon: <Dumbbell className="text-pink-800" />, color: '#9d174d' },
-  { key: 'hipThrust', title: 'HIP THRUST', unit: 'kg', icon: <Dumbbell className="text-rose-700" />, color: '#be123c' },
+  { key: 'hipThrust', title: 'HIP THRUST', unit: 'kg', icon: <Dumbbell className="text-rose-600" />, color: '#be123c' },
+  { key: 'gluteMachine', title: 'GLUTE MACHINE', unit: 'kg', icon: <Dumbbell className="text-fuchsia-700" />, color: '#c026d3' },
+  { key: 'hipAbduction', title: 'HIP ABDUCTION', unit: 'kg', icon: <Dumbbell className="text-fuchsia-800" />, color: '#c026d3' },
+  { key: 'hipAdduction', title: 'HIP ADDUCTION', unit: 'kg', icon: <Dumbbell className="text-fuchsia-800" />, color: '#c026d3' },
+  { key: 'hamCurl', title: 'HAMSTRING CURL', unit: 'kg', icon: <Dumbbell className="text-rose-700" />, color: '#9f1239' },
   { key: 'legCurl', title: 'LEG CURL', unit: 'kg', icon: <Dumbbell className="text-rose-800" />, color: '#9f1239' },
   { key: 'calfRaise', title: 'CALF RAISE', unit: 'kg', icon: <Dumbbell className="text-red-800" />, color: '#881337' },
-  { key: 'pull-ups', title: 'PULL-UPS', unit: 'kg', icon: <Activity className="text-emerald-800" />, color: '#065f46' },
-  { key: 'chin-ups', title: 'CHIN-UPS', unit: 'kg', icon: <Activity className="text-emerald-700" />, color: '#063f46' },
-  { key: 'muscle-ups', title: 'MUSCLE-UPS', unit: 'kg', icon: <Activity className="text-emerald-600" />, color: '#059669' },
-  { key: 'dips', title: 'DIPS', unit: 'kg', icon: <Activity className="text-emerald-500" />, color: '#10b981' },
-  { key: 'latPulldown', title: 'LAT PULLDOWN', unit: 'kg', icon: <Activity className="text-slate-700" />, color: '#1e293b' },
-  { key: 'bbRow', title: 'BARBELL ROW', unit: 'kg', icon: <Dumbbell className="text-slate-800" />, color: '#0f172a' },
-  { key: 'dbRow', title: 'DUMBBELL ROW', unit: 'kg', icon: <Dumbbell className="text-stone-600" />, color: '#57534e' },
-  { key: 'pendlayRow', title: 'PENDLAY ROW', unit: 'kg', icon: <Dumbbell className="text-stone-700" />, color: '#44403c' },
-  { key: 'facePull', title: 'FACE PULL', unit: 'kg', icon: <Activity className="text-stone-800" />, color: '#292524' },
-  // Olympic / Explosive Lifts
-  { key: 'powerClean', title: 'POWER CLEAN', unit: 'kg', icon: <Zap className="text-amber-500" />, color: '#f59e0b' },
-  { key: 'cleanAndJerk', title: 'CLEAN AND JERK', unit: 'kg', icon: <Zap className="text-amber-600" />, color: '#d97706' },
-  { key: 'snatch', title: 'SNATCH', unit: 'kg', icon: <Zap className="text-amber-700" />, color: '#b45309' },
-  // Barbell Accessories
-  { key: 'bbForwardLunge', title: 'BARBELL FORWARD LUNGE', unit: 'kg', icon: <Dumbbell className="text-indigo-500" />, color: '#6366f1' },
-  { key: 'bbReverseLunge', title: 'BARBELL REVERSE LUNGE', unit: 'kg', icon: <Dumbbell className="text-indigo-500" />, color: '#818cf8' },
-  { key: 'bbTriExt', title: 'BARBELL TRICEP EXTENSION', unit: 'kg', icon: <Dumbbell className="text-indigo-400" />, color: '#a5b4fc' },
-  { key: 'bbBicepCurl', title: 'BARBELL BICEP CURL', unit: 'kg', icon: <Dumbbell className="text-indigo-400" />, color: '#c7d2fe' },
-  { key: 'bbReverseCurl', title: 'BARBELL REVERSE CURL', unit: 'kg', icon: <Dumbbell className="text-indigo-300" />, color: '#e0e7ff' },
-  // Dumbbell Accessories
-  { key: 'dbForwardLunge', title: 'DUMBBELL FORWARD LUNGE', unit: 'kg', icon: <Dumbbell className="text-blue-600" />, color: '#2563eb' },
-  { key: 'dbReverseLunge', title: 'DUMBBELL REVERSE LUNGE', unit: 'kg', icon: <Dumbbell className="text-blue-600" />, color: '#1d4ed8' },
-  { key: 'dbPress', title: 'DUMBBELL PRESS', unit: 'kg', icon: <Dumbbell className="text-blue-500" />, color: '#3b82f6' },
-  { key: 'dbInclinePress', title: 'DUMBBELL INCLINE PRESS', unit: 'kg', icon: <Dumbbell className="text-blue-500" />, color: '#1e40af' },
-  { key: 'dbOverheadPress', title: 'DUMBBELL OVERHEAD PRESS', unit: 'kg', icon: <Dumbbell className="text-blue-500" />, color: '#1e3a8a' },
-  { key: 'dbLateralRaise', title: 'DUMBBELL LATERAL RAISE', unit: 'kg', icon: <Dumbbell className="text-sky-500" />, color: '#0284c7' },
-  { key: 'dbTriExt', title: 'DUMBBELL TRICEP EXTENSION', unit: 'kg', icon: <Dumbbell className="text-blue-400" />, color: '#60a5fa' },
-  { key: 'dbBicepCurl', title: 'DUMBBELL BICEP CURL', unit: 'kg', icon: <Dumbbell className="text-blue-400" />, color: '#93c5fd' },
-  { key: 'dbHammerCurl', title: 'DUMBBELL HAMMER CURL', unit: 'kg', icon: <Dumbbell className="text-sky-400" />, color: '#38bdf8' },
-  // Cable Accessories
-  { key: 'cableTriExt', title: 'CABLE TRICEP EXTENSION', unit: 'kg', icon: <Dumbbell className="text-violet-400" />, color: '#a78bfa' },
-  { key: 'ohCableTriExt', title: 'OVERHEAD CABLE TRICEP EXTENSION', unit: 'kg', icon: <Dumbbell className="text-violet-500" />, color: '#8b5cf6' },
 
   // SPEED
   { key: 'speed100m', title: '100M SPRINT', unit: 'sec', icon: <Timer className="text-orange-500" />, color: '#f97316' },
